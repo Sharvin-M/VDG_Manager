@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="studios-page">
+
+   
+    <div class="page-header">
+        <div>
+            <h2>Studios</h2>
+            <p>Manage your video game development studios.</p>
+        </div>
+
+        <a href="{{ url_for('add_studio') }}" class="btn-primary">
+            + Add Studio
+        </a>
+    </div>
+    
+
+   
+    <div class="studio-summary">
+        <div class="card">
+            <h3>Total Studios</h3>
+            <p>{{ total_studios }}</p>
+        </div>
+    </div>
+
+    <div class="studio-list">
+
+        <h3>All Studios</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Studio ID</th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Founded Year</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for studio in studios %}
+                <tr>
+                    <td>{{ studio.StudioID }}</td>
+                    <td>{{ studio.Name }}</td>
+                    <td>{{ studio.Location or "N/A" }}</td>
+                    <td>{{ studio.FoundedYear or "N/A" }}</td>
+
+                    <td class="table-actions">
+
+                        <a href="{{ url_for('view_studio',
+                            studio_id=studio.StudioID) }}">
+                            View
+                        </a>
+
+                        <a href="{{ url_for('edit_studio',
+                            studio_id=studio.StudioID) }}">
+                            Edit
+                        </a>
+
+                        <form action="{{ url_for('delete_studio',
+                            studio_id=studio.StudioID) }}"
+                            method="POST"
+                            onsubmit="return confirm('Delete this studio?');">
+
+                            <button type="submit">Delete</button>
+
+                        </form>
+
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No studios found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

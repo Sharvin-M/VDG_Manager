@@ -1,0 +1,208 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="details-page">
+
+    
+    <div class="page-header">
+        <h2>{{ entity_type|title }} Details</h2>
+        <p>View information about this record.</p>
+    </div>
+
+    <div class="details-container">
+
+        
+        {% if entity_type == "studio" %}
+
+            <h3>{{ record.Name }}</h3>
+
+            <div class="detail-group">
+                <label>Studio ID</label>
+                <p>{{ record.StudioID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Location</label>
+                <p>{{ record.Location or "Not provided" }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Founded Year</label>
+                <p>{{ record.FoundedYear or "Not provided" }}</p>
+            </div>
+
+        
+        {% elif entity_type == "employee" %}
+
+            <h3>{{ record.FullName }}</h3>
+
+            <div class="detail-group">
+                <label>Employee ID</label>
+                <p>{{ record.EmployeeID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Email</label>
+                <p>{{ record.Email }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Role</label>
+                <p>{{ record.Role }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Salary</label>
+                <p>{{ record.Salary if record.Salary is not none else "Not provided" }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Studio ID</label>
+                <p>{{ record.StudioID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Team ID</label>
+                <p>{{ record.TeamID }}</p>
+            </div>
+
+        
+        {% elif entity_type == "project" %}
+
+            <h3>{{ record.Title }}</h3>
+
+            <div class="detail-group">
+                <label>Project ID</label>
+                <p>{{ record.ProjectID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Genre</label>
+                <p>{{ record.Genre or "Not provided" }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Target Release Date</label>
+                <p>{{ record.TargetReleaseDate or "Not provided" }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Budget</label>
+                <p>{{ record.Budget if record.Budget is not none else "Not provided" }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Studio ID</label>
+                <p>{{ record.StudioID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Status</label>
+                <p>{{ record.Status }}</p>
+            </div>
+
+       
+        {% elif entity_type == "task" %}
+
+            <h3>{{ record.Title }}</h3>
+
+            <div class="detail-group">
+                <label>Task ID</label>
+                <p>{{ record.TaskID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Status</label>
+                <p>{{ record.Status }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Priority</label>
+                <p>{{ record.Priority }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Deadline</label>
+                <p>{{ record.Deadline or "Not provided" }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Project ID</label>
+                <p>{{ record.ProjectID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Assigned Employee ID</label>
+                <p>{{ record.AssignedEmployeeID or "Unassigned" }}</p>
+            </div>
+
+       
+        {% elif entity_type == "bug" %}
+
+            <h3>{{ record.Title }}</h3>
+
+            <div class="detail-group">
+                <label>Bug ID</label>
+                <p>{{ record.BugID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Severity</label>
+                <p>{{ record.Severity }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Status</label>
+                <p>{{ record.Status }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Reported Date</label>
+                <p>{{ record.ReportedDate or "Not provided" }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Task ID</label>
+                <p>{{ record.TaskID or "Not linked" }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Reporter Employee ID</label>
+                <p>{{ record.ReporterEmployeeID or "Not provided" }}</p>
+            </div>
+
+        
+        {% elif entity_type == "platform" %}
+
+            <h3>{{ record.Name }}</h3>
+
+            <div class="detail-group">
+                <label>Platform ID</label>
+                <p>{{ record.PlatformID }}</p>
+            </div>
+
+            <div class="detail-group">
+                <label>Maker</label>
+                <p>{{ record.Maker }}</p>
+            </div>
+
+        {% endif %}
+
+        
+        <div class="details-actions">
+            <a href="{{ edit_url }}" class="btn-primary">
+                Edit
+            </a>
+
+            <a href="{{ back_url }}" class="btn-secondary">
+                Back
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
