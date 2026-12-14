@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .demo-container {
+        max-width: 1320px;
+        margin: 1rem auto;
+        padding: 0 1.25rem 2rem;
+    }
+    .demo-banner {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .demo-banner h2 {
+        margin: 0 0 0.25rem;
+        font-size: 1.25rem;
+        color: #1e3a8a;
+    }
+    .demo-banner p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #4b5563;
+    }
+    .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+    .demo-card {
+        background: #ffffff;
+        border: 2px solid #d1d5db;
+        border-radius: 8px;
+        padding: 1.1rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .demo-card.active {
+        border-color: #1e40af;
+        box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+    }
+    .demo-card h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1rem;
+        color: #1e40af;
+    }
+    .demo-card p.desc {
+        margin: 0 0 0.85rem;
+        font-size: 0.84rem;
+        color: #4b5563;
+        font-weight: normal;
+    }
+    .demo-form-group {
+        margin-bottom: 0.75rem;
+    }
+    .demo-form-group label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        color: #111827;
+    }
+    .demo-card select,
+    .demo-card input[type="number"],
+    .demo-card input[type="text"] {
+        width: 100%;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid #d1d5db;
+        border-radius: 5px;
+        font-size: 0.88rem;
+        background: #fff;
+        box-sizing: border-box;
+    }
+    .demo-checkbox-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.85rem;
+        padding: 0.35rem 0;
+    }
+    .demo-checkbox-item {
+        font-size: 0.84rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    button.demo-btn {
+        width: 100%;
+        padding: 0.55rem 0.9rem;
+        background: #1e40af;
+        color: #ffffff;
+        border: none;
+        border-radius: 5px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    button.demo-btn:hover {
+        background: #1d4ed8;
+    }
+    .demo-result-section {
+        background: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 1.25rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+    .demo-result-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.85rem;
+    }
+    .demo-result-header h2 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+    .demo-badge {
+        background: #dbeafe;
+        color: #1e3a8a;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 700;
+    }
+    .demo-sql-panel {
+        background: #0f172a;
+        color: #e2e8f0;
+        border-radius: 6px;
+        padding: 0.85rem 1rem;
+        margin-bottom: 1rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.82rem;
+        overflow-x: auto;
+    }
+    .demo-sql-panel pre {
+        margin: 0;
+        white-space: pre-wrap;
+    }
+    .demo-params-bar {
+        margin-top: 0.6rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid #334155;
+        color: #93c5fd;
+        font-weight: 600;
+    }
+    .demo-table-wrapper {
+        overflow-x: auto;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+    }
+    .demo-table-wrapper table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+    }
+    .demo-table-wrapper thead th {
+        background: #f1f5f9;
+        color: #1e293b;
+        text-align: left;
+        padding: 0.65rem 0.85rem;
+        border-bottom: 2px solid #d1d5db;
+        white-space: nowrap;
+    }
+    .demo-table-wrapper tbody td {
+        padding: 0.55rem 0.85rem;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+    }
+    .demo-table-wrapper tbody tr:nth-child(even) {
+        background: #f8fafc;
+    }
+    .demo-table-wrapper tbody tr:hover {
+        background: #eff6ff;
+    }
+</style>
+
+<div class="demo-container">
+    <div class="demo-banner">
+        <h2>Interactive Parameterized SQL Query Explorer</h2>
+        <p>Select an operation and customize the input parameters below to execute parameterized SQLite queries against <code>Checkpoint2-dbase.sqlite3</code> via <code>vdg_app.py</code>.</p>
+    </div>
+
+    <!-- Primary 3 Demo Queries -->
+    <div class="demo-grid">
+        <!-- Demo Query 1 -->
+        <form method="POST" action="{{ url_for('demo_bp.demo_queries') }}" class="demo-card {% if selected_op == '1' %}active{% endif %}">
+            <div>
+                <input type="hidden" name="operation" value="1">
+                <h3>[1] Demo Query 1: Game Tasks &amp; Staffing Breakdown</h3>
+                <p class="desc">6-table join retrieving active game tasks, priority, deadlines, assigned staff, project roles, and departments.</p>
+
+                <div class="demo-form-group">
+                    <label for="q1_game_id">Game Title (game_id = ?):</label>
+                    <select id="q1_game_id" name="q1_game_id">
+                        {% for g in games %}
+                        <option value="{{ g.id }}" {% if g.id == q1_game_id %}selected{% endif %}>
+                            {{ g.id }} — {{ g.title }} ({{ g.status }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="demo-form-group">
+                    <label for="q1_excluded_status">Exclude Task Status (status != ?):</label>
+                    <select id="q1_excluded_status" name="q1_excluded_status">
+                        {% for st in task_status_options %}
+                        <option value="{{ st }}" {% if st == q1_excluded_status %}selected{% endif %}>{{ st }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="demo-btn">Run Demo Query 1</button>
+        </form>
+
+        <!-- Demo Query 2 -->
+        <form method="POST" action="{{ url_for('demo_bp.demo_queries') }}" class="demo-card {% if selected_op == '2' %}active{% endif %}">
+            <div>
+                <input type="hidden" name="operation" value="2">
+                <h3>[2] Demo Query 2: Department Task Workload Summary</h3>
+                <p class="desc">Multi-table join with GROUP BY &amp; HAVING aggregating open task counts and earliest deadlines by department.</p>
+
+                <div class="demo-form-group">
+                    <label>Include Task Statuses (status IN (?)):</label>
+                    <div class="demo-checkbox-group">
+                        {% for st in task_status_options %}
+                        <label class="demo-checkbox-item">
+                            <input type="checkbox" name="q2_statuses" value="{{ st }}" {% if st in q2_statuses %}checked{% endif %}>
+                            {{ st }}
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="demo-form-group">
+                    <label for="q2_min_tasks">Minimum Open Task Count (HAVING COUNT &gt;= ?):</label>
+                    <input type="number" id="q2_min_tasks" name="q2_min_tasks" min="1" max="20" value="{{ q2_min_tasks }}">
+                </div>
+            </div>
+            <button type="submit" class="demo-btn">Run Demo Query 2</button>
+        </form>
+
+        <!-- Demo Query 3 -->
+        <form method="POST" action="{{ url_for('demo_bp.demo_queries') }}" class="demo-card {% if selected_op == '3' %}active{% endif %}">
+            <div>
+                <input type="hidden" name="operation" value="3">
+                <h3>[3] Demo Query 3: Studio Production Dashboard View</h3>
+                <p class="desc">Queries <code>View_StudioProductionDashboard</code> for KPI metrics filtered by active production lifecycle states.</p>
+
+                <div class="demo-form-group">
+                    <label>Production Statuses (production_status IN (?)):</label>
+                    <div class="demo-checkbox-group">
+                        {% for pst in production_status_options %}
+                        <label class="demo-checkbox-item">
+                            <input type="checkbox" name="q3_statuses" value="{{ pst }}" {% if pst in q3_statuses %}checked{% endif %}>
+                            {{ pst }}
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="demo-btn">Run Demo Query 3</button>
+        </form>
+    </div>
+
+    <!-- Additional Operations -->
+    <div class="demo-grid">
+        <!-- Operation 4 -->
+        <form method="POST" action="{{ url_for('demo_bp.demo_queries') }}" class="demo-card {% if selected_op == '4' %}active{% endif %}">
+            <div>
+                <input type="hidden" name="operation" value="4">
+                <h3>[4] Search Tasks by Priority &amp; Status Pattern</h3>
+                <p class="desc">Filter studio tasks across all games by minimum priority rating (1–5) and SQL LIKE status pattern.</p>
+
+                <div class="demo-form-group">
+                    <label for="q4_min_priority">Minimum Priority (priority &gt;= ?):</label>
+                    <input type="number" id="q4_min_priority" name="q4_min_priority" min="1" max="5" value="{{ q4_min_priority }}">
+                </div>
+
+                <div class="demo-form-group">
+                    <label for="q4_status_pattern">Status Pattern (status LIKE ?):</label>
+                    <input type="text" id="q4_status_pattern" name="q4_status_pattern" value="{{ q4_status_pattern }}" placeholder="e.g. % or Blocked">
+                </div>
+            </div>
+            <button type="submit" class="demo-btn">Run Task Search</button>
+        </form>
+
+        <!-- Operation 5 -->
+        <form method="POST" action="{{ url_for('demo_bp.demo_queries') }}" class="demo-card {% if selected_op == '5' %}active{% endif %}">
+            <div>
+                <input type="hidden" name="operation" value="5">
+                <h3>[5] Game Release &amp; Platform Launch Timeline</h3>
+                <p class="desc">Uses relational UNION ALL to combine version build history and hardware platform launch dates for a game.</p>
+
+                <div class="demo-form-group">
+                    <label for="q5_game_id">Game Title (game_id = ?):</label>
+                    <select id="q5_game_id" name="q5_game_id">
+                        {% for g in games %}
+                        <option value="{{ g.id }}" {% if g.id == q5_game_id %}selected{% endif %}>
+                            {{ g.id }} — {{ g.title }} ({{ g.status }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="demo-btn">Run Milestone Timeline</button>
+        </form>
+    </div>
+
+    <!-- Query Execution Results -->
+    <div class="demo-result-section">
+        <div class="demo-result-header">
+            <h2>{{ op_title }}</h2>
+            <span class="demo-badge">{{ rows|length }} Row{% if rows|length != 1 %}s{% endif %} Returned</span>
+        </div>
+
+        <div class="demo-sql-panel">
+            <pre>{{ sql }}</pre>
+            <div class="demo-params-bar">Bound Parameters (?): {{ params }}</div>
+        </div>
+
+        <div class="demo-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        {% for h in headers %}
+                        <th>{{ h }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if rows %}
+                        {% for r in rows %}
+                        <tr>
+                            {% for cell in r %}
+                            <td>{{ cell if cell is not none else '' }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="{{ headers|length }}">No matching records found for the provided parameters.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

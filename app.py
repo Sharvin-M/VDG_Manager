@@ -218,5 +218,8 @@ def platforms():
 
 
 
+from vdg_app import demo_bp
+app.register_blueprint(demo_bp)
+
 if __name__ == "__main__":
     app.run(debug=True)
