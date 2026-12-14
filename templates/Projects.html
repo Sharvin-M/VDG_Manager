@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VDG Manager</title>
+    <link rel="stylsheet" href="{{ url_for('static', filename='style.css') }}" >
+
+</head>
+<body>
+    <header>
+        <h1>Projects</h1>
+        <p>List of all your projects</p>
+
+    </header>
+
+   
+        
+        <div class="projects">
+            {% for project in projects %}
+            <div class="project-card">
+                <h3>{{ project["Title"] }}</h3>
+                <p>Genre: {{ project["Genre"] }}</p>
+                <p>Studio: {{ project["StudioName"] }}</p>
+                <p>Status: {{ project["Status"] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+   
+</body>
+</html>

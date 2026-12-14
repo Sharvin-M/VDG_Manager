@@ -1,0 +1,249 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-page">
+
+    <div class="page-header">
+        <h2>{{ action }} {{ entity_type|title }}</h2>
+        <p>Enter the information below.</p>
+    </div>
+
+  
+    <div class="form-container">
+
+        <form action="{{ form_action }}" method="POST">
+
+            
+            {% if entity_type == "studio" %}
+
+                <div class="form-group">
+                    <label>Studio Name</label>
+                    <input type="text" name="Name"
+                           value="{{ record.Name if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="Location"
+                           value="{{ record.Location if record else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Founded Year</label>
+                    <input type="number" name="FoundedYear" min="1800"
+                           value="{{ record.FoundedYear if record else '' }}">
+                </div>
+
+            
+            {% elif entity_type == "employee" %}
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="FullName"
+                           value="{{ record.FullName if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="Email"
+                           value="{{ record.Email if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Role</label>
+                    <input type="text" name="Role"
+                           value="{{ record.Role if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Salary</label>
+                    <input type="number" step="0.01" name="Salary"
+                           value="{{ record.Salary if record else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Studio ID</label>
+                    <input type="number" name="StudioID"
+                           value="{{ record.StudioID if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Team ID</label>
+                    <input type="number" name="TeamID"
+                           value="{{ record.TeamID if record else '' }}"
+                           required>
+                </div>
+
+            
+            {% elif entity_type == "project" %}
+
+                <div class="form-group">
+                    <label>Project Title</label>
+                    <input type="text" name="Title"
+                           value="{{ record.Title if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Genre</label>
+                    <input type="text" name="Genre"
+                           value="{{ record.Genre if record else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Target Release Date</label>
+                    <input type="date" name="TargetReleaseDate"
+                           value="{{ record.TargetReleaseDate if record else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Budget</label>
+                    <input type="number" step="0.01" name="Budget"
+                           value="{{ record.Budget if record else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Studio ID</label>
+                    <input type="number" name="StudioID"
+                           value="{{ record.StudioID if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="Status">
+                        {% for status in ["Planning", "In Development", "Alpha", "Beta", "Completed", "Released"] %}
+                            <option value="{{ status }}"
+                                {% if record and record.Status == status %}selected{% endif %}>
+                                {{ status }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            
+            {% elif entity_type == "task" %}
+
+                <div class="form-group">
+                    <label>Task Title</label>
+                    <input type="text" name="Title"
+                           value="{{ record.Title if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <input type="text" name="Status"
+                           value="{{ record.Status if record else 'To Do' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Priority (1-5)</label>
+                    <input type="number" name="Priority" min="1" max="5"
+                           value="{{ record.Priority if record else 3 }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Deadline</label>
+                    <input type="date" name="Deadline"
+                           value="{{ record.Deadline if record else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Project ID</label>
+                    <input type="number" name="ProjectID"
+                           value="{{ record.ProjectID if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Assigned Employee ID</label>
+                    <input type="number" name="AssignedEmployeeID"
+                           value="{{ record.AssignedEmployeeID if record else '' }}">
+                </div>
+
+            
+            {% elif entity_type == "bug" %}
+
+                <div class="form-group">
+                    <label>Bug Title</label>
+                    <input type="text" name="Title"
+                           value="{{ record.Title if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Severity</label>
+                    <input type="text" name="Severity"
+                           value="{{ record.Severity if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <input type="text" name="Status"
+                           value="{{ record.Status if record else 'Open' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Reported Date</label>
+                    <input type="date" name="ReportedDate"
+                           value="{{ record.ReportedDate if record else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Task ID</label>
+                    <input type="number" name="TaskID"
+                           value="{{ record.TaskID if record else '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Reporter Employee ID</label>
+                    <input type="number" name="ReporterEmployeeID"
+                           value="{{ record.ReporterEmployeeID if record else '' }}">
+                </div>
+
+           
+            {% elif entity_type == "platform" %}
+
+                <div class="form-group">
+                    <label>Platform Name</label>
+                    <input type="text" name="Name"
+                           value="{{ record.Name if record else '' }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Maker</label>
+                    <input type="text" name="Maker"
+                           value="{{ record.Maker if record else '' }}"
+                           required>
+                </div>
+
+            {% endif %}
+
+            
+            <div class="form-actions">
+                <a href="{{ cancel_url }}" class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn-primary">
+                    Save {{ entity_type|title }}
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

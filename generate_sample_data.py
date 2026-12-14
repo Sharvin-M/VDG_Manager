@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 DATA_DIR = "data"
 DB_FILE = "Checkpoint2-dbase.sqlite3"
-SCHEMA_FILE = "create-schema.sql"
+SCHEMA_FILE = "checkpoint2-schema.sql" if os.path.exists("checkpoint2-schema.sql") else "create-schema.sql"
 
 TABLES = {
     "Teams": {

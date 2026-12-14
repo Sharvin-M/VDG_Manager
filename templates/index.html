@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <h2>Dashboard</h2>
+    <p>Welcome to VDG Manager! Manage your game development studios and projects.</p>
+
+    
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Studios</h3>
+            <p>2</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Employees</h3>
+            <p>8</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Projects</h3>
+            <p>4</p>
+        </div>
+
+        <div class="card">
+            <h3>Open Bugs</h3>
+            <p>6</p>
+        </div>
+
+    </div>
+
+  
+    <div class="recent-projects">
+
+        <h3>Recent Projects</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Genre</th>
+                    <th>Studio</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Project Example 1</td>
+                    <td>Adventure</td>
+                    <td>Studio A</td>
+                    <td>In Development</td>
+                </tr>
+
+                <tr>
+                    <td>Project Example 2</td>
+                    <td>RPG</td>
+                    <td>Studio B</td>
+                    <td>Planning</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
